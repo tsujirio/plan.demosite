@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEMO|料金シミュレーション</title>
+  <link rel="stylesheet" href="css/plan.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html"><img src="img/logo.png" alt="WEMOロゴ" class="logo" /></a>
+      <nav class="nav-pc">
+        <ul>
+          <li><a href="company.html" class="nav-link-text">会社概要</a></li>
+          <li><a href="plan.html" class="nav-link-text">料金プラン</a></li>
+          <li><a class="contact-cta" href="index.html#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header-container-mobile">
+      <a href="index.html"><img src="img/logo.png" alt="WEMOロゴ" class="logo" /></a>
+      <nav class="nav-mobile">
+        <ul>
+          <li><a href="company.html" class="nav-mobile-company">会社概要</a></li>
+          <li><a href="plan.html" class="nav-mobile-plan">料金プラン</a></li>
+          <li><a href="index.html#contact" class="nav-mobile-contact" aria-label="お問い合わせ"></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>料金シミュレーション</h1>
+
+    <div class="controls">
+      <fieldset class="control-group">
+        <legend>プランを選択</legend>
+        <div class="plan-selector">
+          <label><input type="radio" name="plan" value="light" checked><span>ライト</span></label>
+          <label><input type="radio" name="plan" value="standard"><span>スタンダード</span></label>
+          <label><input type="radio" name="plan" value="premium"><span>プレミアム</span></label>
+        </div>
+      <p id="planDescription" class="plan-description">ライトプラン：コストを抑えて始めたい方向け。</p>
+      </fieldset>
+
+
+      <fieldset class="control-group">
+        <legend>追加ウェビナー（最大20回まで）</legend>
+        <div class="user-input">
+          <input type="range" id="usersRange" min="0" max="20" value="0">
+          <div class="number-input-wrapper">
+            <input type="number" id="usersNumber" min="0" max="20" value="0"><span>回</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>オプションサービス</legend>
+        <label class="checkbox-label"><input type="checkbox" class="option-monthly" data-price="15000">企画添削（15,000円/回）</label>
+        <label class="checkbox-label"><input type="checkbox" class="option-monthly" data-price="10000"> 動画サムネ作成（10,000円/回）</label>
+        <label class="checkbox-label"><input type="checkbox" class="option-monthly" data-price="10000"> 分析レポート（10,000円/回）</label>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>支援サービス</legend>
+        <label class="checkbox-label"><input type="checkbox" class="option-onetime" data-price="50000"> 導入支援サービス（1回50,000円）</label>
+      </fieldset>
+
+      <button id="estimateBtn">見積をする</button>
+    </div>
+
+    <div id="result" class="result-card hidden">
+      <div class="result-header">
+        <h2>お見積り結果</h2>
+      </div>
+
+      <div class="result-details">
+        <p><strong>基本料金:</strong> <span id="licensePrice">-</span></p>
+        <p><strong>追加ウェビナー:</strong> <span id="usersCount">2回</span></p>
+        <p><strong>追加ウェビナー費用:</strong> <span id="additionalWebinarCost">-</span></p>
+        <p><strong>オプション合計（1回分）:</strong> <span id="optionsMonthly">-</span></p>
+        <p><strong>支援サービス費用:</strong> <span id="optionsOnetime">-</span></p>
+        <p><strong>合計ウェビナー回数:</strong> <span id="totalWebinars">-</span></p>
+
+        <div class="annual-box">
+          <strong>年額総計</strong> <span id="annualTotal">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="contact-section" id="contact">
+    <div class="contact-text">
+      <h2>お気軽にご相談ください！</h2>
+      <a class="cta-button" href="index.html#contact">お問い合わせはこちら</a>
+      <p>詳細内容・導入事例などご説明致します。</p>
+    </div>
+    <img src="img/inquiry.png" alt="お問い合わせを促すイラスト" class="contact-image">
+  </section>
+
+  <footer>
+    <p>&copy; 2025 WEMO Inc.</p>
+  </footer>
+
+  <script src="js/plan.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
